@@ -44,6 +44,9 @@ export function openGame(idOrDef: string | GameDefinition): void {
   game.start();
   active = { def, game };
   history.replaceState({ view: def.id }, '', def.hash);
+
+  // Ensure WebGL buffer matches the now-visible fullscreen screen.
+  window.dispatchEvent(new Event('resize'));
 }
 
 export function bootFromLocation(): void {
