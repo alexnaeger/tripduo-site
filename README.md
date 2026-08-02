@@ -1,4 +1,7 @@
-# TripDuo
+# TripDuo (TravelDuo)
+
+Vorbereiteter Engine-Stand: siehe [TRAVELDUO.md](./TRAVELDUO.md).
+
 
 2-Player Travel Minigames — Web-Hub mit gemeinsamer **3D-Engine** (Three.js + cannon-es).
 
