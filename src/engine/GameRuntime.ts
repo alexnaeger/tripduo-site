@@ -150,6 +150,8 @@ export class GameRuntime {
     this.canvas.removeEventListener('wheel', this.preventScroll);
     this.canvas.removeEventListener('touchmove', this.preventScroll);
     this.renderer.dispose();
+    // Free the WebGL context so the next game can remount cleanly on this canvas.
+    this.renderer.forceContextLoss();
     this.canvas.classList.remove('aiming');
   }
 }
