@@ -1,9 +1,4 @@
-import * as THREE from 'three';
-import * as CANNON from 'cannon-es';
-import { Ball } from '../Ball';
+import type { Entity } from '../../../engine/Entity';
 
-export interface Obstacle {
-  readonly group: THREE.Group;
-  update(dt: number, ball: Ball): void;
-  dispose(scene: THREE.Scene, world: CANNON.World): void;
-}
+/** Minigolf obstacle — shared Entity contract. */
+export type Obstacle = Entity;

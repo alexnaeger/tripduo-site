@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
+import type { Ball } from '../Ball';
 import type { Obstacle } from './Obstacle';
 import type * as CANNON from 'cannon-es';
 
@@ -43,7 +44,9 @@ export class BoostPad implements Obstacle {
     scene.add(this.group);
   }
 
-  update(dt: number, ball: Ball): void {
+  update(dt: number, actors: SyncActor[]): void {
+    const ball = actors[0] as Ball | undefined;
+    if (!ball) return;
     this.pulse += dt * 4;
     this.group.scale.setScalar(1 + Math.sin(this.pulse) * 0.03);
 

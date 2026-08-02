@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { fairwayMaterial } from '../materials';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
+import type { Ball } from '../Ball';
 import type { Obstacle } from './Obstacle';
 
 export class Conveyor implements Obstacle {
@@ -56,7 +57,9 @@ export class Conveyor implements Obstacle {
     scene.add(this.group);
   }
 
-  update(dt: number, ball: Ball): void {
+  update(dt: number, actors: SyncActor[]): void {
+    const ball = actors[0] as Ball | undefined;
+    if (!ball) return;
     this.scroll += dt * 2;
     for (let i = 0; i < this.arrows.length; i++) {
       const a = this.arrows[i];

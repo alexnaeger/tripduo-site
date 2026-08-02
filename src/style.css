@@ -41,7 +41,7 @@ body {
   touch-action: manipulation;
 }
 
-body.playing-minigolf {
+body.playing-game {
   overflow: hidden;
   position: fixed;
   inset: 0;
@@ -159,9 +159,12 @@ button {
 }
 
 #play-minigolf,
+.cta-row > button[data-game],
 .tile-play,
 #start-btn,
-#overlay-btn {
+#overlay-btn,
+#boule-start,
+#boule-overlay-btn {
   background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: #062019;
   font-weight: 800;
@@ -172,10 +175,20 @@ button {
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
+.cta-secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
 #play-minigolf:hover,
+.cta-row > button[data-game]:hover,
 .tile-play:hover,
 #start-btn:hover,
-#overlay-btn:hover {
+#overlay-btn:hover,
+#boule-start:hover,
+#boule-overlay-btn:hover {
   transform: translateY(-2px) scale(1.02);
   filter: brightness(1.05);
 }
@@ -227,6 +240,14 @@ button {
   bottom: 28%;
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12);
   animation: ball-bob 2.4s ease-in-out infinite;
+}
+
+.boule-visual {
+  background:
+    radial-gradient(circle at 35% 55%, rgba(240, 230, 200, 0.45), transparent 28%),
+    radial-gradient(circle at 62% 48%, rgba(192, 200, 208, 0.55), transparent 22%),
+    linear-gradient(145deg, #2f7a4e 0%, #1d4f35 50%, #3a8f62 100%);
+  position: relative;
 }
 
 .soon-visual {
@@ -285,7 +306,8 @@ button {
   z-index: 20;
 }
 
-#minigolf-canvas {
+#minigolf-canvas,
+#boule-canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -295,11 +317,13 @@ button {
   cursor: grab;
 }
 
-#minigolf-canvas.aiming {
+#minigolf-canvas.aiming,
+#boule-canvas.aiming {
   cursor: crosshair;
 }
 
-#mg-hud {
+#mg-hud,
+.game-hud {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -366,7 +390,8 @@ button {
   font-weight: 700;
 }
 
-#hint {
+#hint,
+.hint {
   position: absolute;
   left: 50%;
   bottom: 1rem;
@@ -382,7 +407,8 @@ button {
   animation: hint-pulse 3.5s ease-in-out infinite;
 }
 
-#aim-power {
+#aim-power,
+.aim-power {
   position: absolute;
   left: 50%;
   bottom: 4.2rem;
@@ -394,7 +420,8 @@ button {
   z-index: 4;
 }
 
-#aim-power[hidden] {
+#aim-power[hidden],
+.aim-power[hidden] {
   display: none !important;
 }
 
@@ -406,7 +433,8 @@ button {
   overflow: hidden;
 }
 
-#power-fill {
+#power-fill,
+#boule-power-fill {
   height: 100%;
   width: 0%;
   border-radius: inherit;
@@ -526,7 +554,8 @@ button {
     justify-content: space-between;
   }
 
-  #hint {
+  #hint,
+  .hint {
     font-size: 0.7rem;
   }
 }

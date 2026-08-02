@@ -1,8 +1,6 @@
 # TripDuo
 
-2-Player Travel Minigames — Web-Hub mit spielbarem **Minigolf**.
-
-Dieses Repo enthält die TripDuo-Web-App (Hub + Minigolf). Inhaltlich entspricht es dem, was unter [tripduo-site](https://github.com/alexnaeger/tripduo-site) ausgeliefert werden soll.
+2-Player Travel Minigames — Web-Hub mit gemeinsamer **3D-Engine** (Three.js + cannon-es).
 
 ## Entwickeln
 
@@ -19,22 +17,33 @@ npm run dev
 npm run build
 ```
 
-Statische Ausgabe liegt in `dist/` (inkl. `privacy.html` und `cover.png`).
+Statische Ausgabe liegt in `dist/`.
+
+## Architektur
+
+```
+src/engine/     Shared runtime (Renderer, Physik, Kamera, Aim, LevelKit)
+src/hub/        Game-Registry + Navigation
+src/games/     Minispiele (Minigolf, Boule, …)
+```
+
+Neue Spiele: `TripDuoGame` implementieren, in `hub/registry.ts` eintragen, Screen + Tile in `index.html`.
 
 ## Spiele
 
 | Spiel | Status |
 |-------|--------|
 | Minigolf | Spielbar — Physik, Schlag, Kamera, Hindernisse, Scoring |
+| Boule | Spielbar — gleiche Engine, Zielwurf zum Jack |
 | Weitere Travel-Minigames | Coming soon |
 
-### Minigolf-Steuerung
+### Steuerung (beide)
 
 | Aktion | Eingabe |
 |--------|---------|
-| Schlagen | Ball antippen/klicken, ziehen, loslassen |
-| 3D-Kamera drehen | Touch-Ziehen, Shift+Ziehen, Rechtsklick oder `Q`/`E` |
-| Zoom | Pinch (Touch) oder Mausrad |
+| Schlagen / Werfen | Kugel antippen, ziehen, loslassen |
+| 3D-Kamera drehen | Touch-Ziehen / Mausziehen, Q/E |
+| Zoom | Pinch oder Mausrad |
 | Reset | `R` |
 
 Das Spiel läuft fullscreen im festen 3D-Viewport — die Seite scrollt währenddessen nicht.

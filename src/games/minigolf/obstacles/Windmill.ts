@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { metalMaterial } from '../materials';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
 import type { Obstacle } from './Obstacle';
 
 export class Windmill implements Obstacle {
@@ -63,7 +63,7 @@ export class Windmill implements Obstacle {
     scene.add(this.group);
   }
 
-  update(dt: number, _ball: Ball): void {
+  update(dt: number, _actors: SyncActor[]): void {
     this.angle += this.speed * dt;
     this.rotorVisual.rotation.z = this.angle;
 

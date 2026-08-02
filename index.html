@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="TripDuo — 2-Player Travel Minigames. Spielt Minigolf und weitere Reisespiele zu zweit."
+      content="TripDuo — 2-Player Travel Minigames. Minigolf, Boule und weitere Reisespiele zu zweit."
     />
     <title>TripDuo</title>
     <link rel="icon" type="image/png" href="./cover.png" />
@@ -28,11 +28,11 @@
           <p class="eyebrow">2-Player Travel Minigames</p>
           <h1>TripDuo</h1>
           <p class="lead">
-            Kurze Spiele für unterwegs — erstes Minispiel: Minigolf mit Physik, Hindernissen und
-            Parcours.
+            Kurze 3D-Spiele für unterwegs — eine gemeinsame Engine für Physik, Kamera und Aim.
           </p>
           <div class="cta-row">
-            <button id="play-minigolf" type="button">Minigolf spielen</button>
+            <button type="button" data-game="minigolf">Minigolf spielen</button>
+            <button type="button" class="cta-secondary" data-game="boule">Boule spielen</button>
           </div>
         </div>
         <div class="game-rail" aria-label="Spiele">
@@ -44,12 +44,12 @@
               <button type="button" class="tile-play" data-game="minigolf">Spielen</button>
             </div>
           </article>
-          <article class="game-tile is-soon" aria-disabled="true">
-            <div class="game-visual soon-visual" aria-hidden="true"></div>
+          <article class="game-tile is-live">
+            <div class="game-visual boule-visual" aria-hidden="true"></div>
             <div class="game-copy">
-              <h2>Weitere Spiele</h2>
-              <p>Bald: mehr Travel-Minigames für zwei Spieler.</p>
-              <span class="soon-chip">Coming soon</span>
+              <h2>Boule</h2>
+              <p>Wirf die Kugel nah an den Jack — gleiche 3D-Engine wie Minigolf.</p>
+              <button type="button" class="tile-play" data-game="boule">Spielen</button>
             </div>
           </article>
         </div>
@@ -57,17 +57,19 @@
 
       <section id="minigolf-screen" class="game-screen" hidden>
         <canvas id="minigolf-canvas"></canvas>
-        <div id="mg-hud">
-          <button id="mg-back" type="button" class="back-btn">← TripDuo</button>
+        <div id="mg-hud" class="game-hud">
+          <button type="button" class="back-btn" data-back-hub>← TripDuo</button>
           <div class="brand-inline">Minigolf</div>
           <div class="stats">
             <div class="stat"><span class="label">Bahn</span><span id="hole-num">1</span></div>
             <div class="stat"><span class="label">Schläge</span><span id="strokes">0</span></div>
             <div class="stat"><span class="label">Par</span><span id="par">3</span></div>
           </div>
-          <div id="hint">Ball ziehen zum Schlagen · Ziehen dreht die 3D-Kamera · Pinch/Scroll zoomen · R Reset</div>
+          <div id="hint" class="hint">
+            Ball ziehen zum Schlagen · Ziehen dreht die 3D-Kamera · Pinch/Scroll zoomen · R Reset
+          </div>
         </div>
-        <div id="aim-power" hidden>
+        <div id="aim-power" class="aim-power" hidden>
           <div class="power-track"><div id="power-fill"></div></div>
           <span id="power-label">0%</span>
         </div>
@@ -84,6 +86,39 @@
             <h1>Minigolf</h1>
             <p class="lead">3D-Minigolf: zieh am Ball zum Schlagen, dreh die Kamera frei und triff das Loch.</p>
             <button id="start-btn" type="button">Los geht’s</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="boule-screen" class="game-screen" hidden>
+        <canvas id="boule-canvas"></canvas>
+        <div class="game-hud">
+          <button type="button" class="back-btn" data-back-hub>← TripDuo</button>
+          <div class="brand-inline">Boule</div>
+          <div class="stats">
+            <div class="stat"><span class="label">Würfe</span><span id="boule-score">0</span></div>
+          </div>
+          <div id="boule-hint" class="hint">
+            Boule zum Jack ziehen · Ziehen dreht die 3D-Kamera · Pinch/Scroll zoomen · R Reset
+          </div>
+        </div>
+        <div id="boule-aim-power" class="aim-power" hidden>
+          <div class="power-track"><div id="boule-power-fill"></div></div>
+          <span id="boule-power-label">0%</span>
+        </div>
+        <div id="boule-overlay" class="overlay" hidden>
+          <div class="panel">
+            <h1>Runde vorbei</h1>
+            <p id="boule-overlay-body"></p>
+            <button id="boule-overlay-btn" type="button">Nochmal</button>
+          </div>
+        </div>
+        <div id="boule-title" class="overlay" hidden>
+          <div class="panel title-panel">
+            <p class="eyebrow">TripDuo</p>
+            <h1>Boule</h1>
+            <p class="lead">Ziel: die silberne Kugel möglichst nah an den hellen Jack werfen.</p>
+            <button id="boule-start" type="button">Los geht’s</button>
           </div>
         </div>
       </section>

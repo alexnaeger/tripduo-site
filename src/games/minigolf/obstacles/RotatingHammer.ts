@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { metalMaterial } from '../materials';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
 import type { Obstacle } from './Obstacle';
 
 export class RotatingHammer implements Obstacle {
@@ -58,7 +58,7 @@ export class RotatingHammer implements Obstacle {
     scene.add(this.group);
   }
 
-  update(dt: number, _ball: Ball): void {
+  update(dt: number, _actors: SyncActor[]): void {
     this.angle += this.speed * dt;
     this.arm.rotation.y = this.angle;
     this.body.position.set(this.group.position.x, this.group.position.y + 0.45, this.group.position.z);

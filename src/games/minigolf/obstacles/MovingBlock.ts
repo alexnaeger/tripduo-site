@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { woodMaterial } from '../materials';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
 import type { Obstacle } from './Obstacle';
 
 export class MovingBlock implements Obstacle {
@@ -39,7 +39,7 @@ export class MovingBlock implements Obstacle {
     scene.add(this.group);
   }
 
-  update(dt: number, _ball: Ball): void {
+  update(dt: number, _actors: SyncActor[]): void {
     this.t += dt * this.speed;
     const offset = Math.sin(this.t) * this.amplitude;
     const pos = this.center.clone().addScaledVector(this.axis, offset);

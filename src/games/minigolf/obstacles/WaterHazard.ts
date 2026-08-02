@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
+import type { Ball } from '../Ball';
 import type { Obstacle } from './Obstacle';
 import type * as CANNON from 'cannon-es';
 
@@ -32,7 +33,9 @@ export class WaterHazard implements Obstacle {
     scene.add(this.group);
   }
 
-  update(dt: number, ball: Ball): void {
+  update(dt: number, actors: SyncActor[]): void {
+    const ball = actors[0] as Ball | undefined;
+    if (!ball) return;
     this.wave += dt * 2;
     this.group.children[0].position.y = Math.sin(this.wave) * 0.02;
     if (this.cooldown > 0) {

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { Ball } from '../Ball';
+import type { SyncActor } from '../../../engine/SyncActor';
+import type { Ball } from '../Ball';
 import type { Obstacle } from './Obstacle';
 import type * as CANNON from 'cannon-es';
 
@@ -51,7 +52,9 @@ export class PortalPair implements Obstacle {
     return g;
   }
 
-  update(dt: number, ball: Ball): void {
+  update(dt: number, actors: SyncActor[]): void {
+    const ball = actors[0] as Ball | undefined;
+    if (!ball) return;
     this.spin += dt;
     for (const child of this.group.children) {
       child.rotation.y = this.spin;
