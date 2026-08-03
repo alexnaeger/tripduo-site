@@ -1,6 +1,7 @@
 import type { TripDuoGame, TripDuoGameFactory } from '../engine/TripDuoGame';
 import { Game as MinigolfGame } from '../games/minigolf/Game';
 import { Game as BouleGame } from '../games/boule/Game';
+import { Game as TischtennisGame } from '../games/tischtennis/Game';
 
 export interface GameDefinition {
   id: string;
@@ -31,6 +32,15 @@ export const GAMES: GameDefinition[] = [
     bodyClass: 'playing-game',
     factory: (canvas) => new BouleGame(canvas),
   },
+  {
+    id: 'tischtennis',
+    title: 'Tischtennis',
+    hash: '#/tischtennis',
+    screenId: 'tischtennis-screen',
+    canvasId: 'tischtennis-canvas',
+    bodyClass: 'playing-game',
+    factory: (canvas) => new TischtennisGame(canvas),
+  },
 ];
 
 export function getGameById(id: string): GameDefinition | undefined {
@@ -38,7 +48,13 @@ export function getGameById(id: string): GameDefinition | undefined {
 }
 
 export function getGameByHash(hash: string): GameDefinition | undefined {
-  const normalized = hash === '#minigolf' ? '#/minigolf' : hash === '#boule' ? '#/boule' : hash;
+  const aliases: Record<string, string> = {
+    '#minigolf': '#/minigolf',
+    '#boule': '#/boule',
+    '#tischtennis': '#/tischtennis',
+    '#tt': '#/tischtennis',
+  };
+  const normalized = aliases[hash] ?? hash;
   return GAMES.find((g) => g.hash === normalized);
 }
 

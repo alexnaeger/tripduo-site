@@ -37,6 +37,7 @@ Neue Spiele: `TripDuoGame` implementieren, in `hub/registry.ts` eintragen, Scree
 | Spiel | Status |
 |-------|--------|
 | Minigolf | Spielbar — Physik, Schlag, Kamera, Hindernisse, Scoring |
+| Tischtennis | Spielbar — Schläger steuern, Rally gegen KI |
 | Boule | Spielbar — gleiche Engine, Zielwurf zum Jack |
 | Weitere Travel-Minigames | Coming soon |
 

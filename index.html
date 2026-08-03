@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="TripDuo — 2-Player Travel Minigames. Minigolf, Boule und weitere Reisespiele zu zweit."
+      content="TripDuo — 2-Player Travel Minigames. Minigolf, Boule, Tischtennis und weitere Reisespiele."
     />
     <title>TripDuo</title>
     <link rel="icon" type="image/png" href="./cover.png" />
@@ -32,7 +32,8 @@
           </p>
           <div class="cta-row">
             <button type="button" data-game="minigolf">Minigolf spielen</button>
-            <button type="button" class="cta-secondary" data-game="boule">Boule spielen</button>
+            <button type="button" class="cta-secondary" data-game="tischtennis">Tischtennis</button>
+            <button type="button" class="cta-secondary" data-game="boule">Boule</button>
           </div>
         </div>
         <div class="game-rail" aria-label="Spiele">
@@ -42,6 +43,14 @@
               <h2>Minigolf</h2>
               <p>Schlagen, rollen, Loch treffen — Windmühle, Portal &amp; mehr.</p>
               <button type="button" class="tile-play" data-game="minigolf">Spielen</button>
+            </div>
+          </article>
+          <article class="game-tile is-live">
+            <div class="game-visual tischtennis-visual" aria-hidden="true"></div>
+            <div class="game-copy">
+              <h2>Tischtennis</h2>
+              <p>Schläger steuern, Ball zurückspielen — gegen die KI bis 5 Punkte.</p>
+              <button type="button" class="tile-play" data-game="tischtennis">Spielen</button>
             </div>
           </article>
           <article class="game-tile is-live">
@@ -119,6 +128,36 @@
             <h1>Boule</h1>
             <p class="lead">Ziel: die silberne Kugel möglichst nah an den hellen Jack werfen.</p>
             <button id="boule-start" type="button">Los geht’s</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tischtennis-screen" class="game-screen" hidden>
+        <canvas id="tischtennis-canvas"></canvas>
+        <div class="game-hud">
+          <button type="button" class="back-btn" data-back-hub>← TripDuo</button>
+          <div class="brand-inline">Tischtennis</div>
+          <div class="stats">
+            <div class="stat"><span class="label">Du</span><span id="tt-score-you">0</span></div>
+            <div class="stat"><span class="label">KI</span><span id="tt-score-ai">0</span></div>
+          </div>
+          <div id="tt-hint" class="hint">
+            Schläger mit Zeiger bewegen · Antippen/Leertaste Aufschlag · R Reset
+          </div>
+        </div>
+        <div id="tt-overlay" class="overlay" hidden>
+          <div class="panel">
+            <h1>Satz vorbei</h1>
+            <p id="tt-overlay-body"></p>
+            <button id="tt-overlay-btn" type="button">Nochmal</button>
+          </div>
+        </div>
+        <div id="tt-title" class="overlay" hidden>
+          <div class="panel title-panel">
+            <p class="eyebrow">TripDuo</p>
+            <h1>Tischtennis</h1>
+            <p class="lead">Steuere den roten Schläger, spiele den Ball zurück — erster bei 5 Punkten gewinnt.</p>
+            <button id="tt-start" type="button">Los geht’s</button>
           </div>
         </div>
       </section>

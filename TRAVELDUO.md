@@ -8,6 +8,7 @@ Dieser Branch enthält den vorbereiteten Stand für die gemeinsame 3D-Engine
 - `src/engine/` — GameRuntime, Physics, SyncActor, Orbit-Kamera, Drag-Aim, LevelKit
 - `src/hub/` — Game-Registry (`data-game`, Hash-Routing)
 - `src/games/minigolf/` — auf die Engine umgestellt
+- `src/games/tischtennis/` — Rally gegen KI
 - `src/games/boule/` — zweites Engine-Spiel
 - Hub-Tiles mit scharfen Silhouetten (kein Blur-Blob mehr)
 - Festes Fullscreen-Viewport ohne Page-Scroll
