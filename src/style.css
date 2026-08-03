@@ -1,0 +1,637 @@
+:root {
+  --bg: #0b1f24;
+  --bg-mid: #102a30;
+  --ink: #f3f1ea;
+  --muted: #a8b8b4;
+  --accent: #3ecfbf;
+  --accent-deep: #2aa89a;
+  --warm: #f0b35a;
+  --panel: rgba(8, 28, 33, 0.82);
+  --line: rgba(243, 241, 234, 0.14);
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "Outfit", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--bg);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+body.playing-game {
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+/* ── Hub ─────────────────────────────────────────── */
+
+.hub {
+  position: relative;
+  min-height: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 1.5rem;
+}
+
+.hub[hidden],
+.game-screen[hidden] {
+  display: none !important;
+}
+
+.hub-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(62, 207, 191, 0.22), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 90% 80%, rgba(240, 179, 90, 0.14), transparent 50%),
+    linear-gradient(165deg, #07161a 0%, var(--bg) 40%, var(--bg-mid) 100%);
+  z-index: 0;
+}
+
+.hub > *:not(.hub-atmosphere) {
+  position: relative;
+  z-index: 1;
+}
+
+.hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  animation: fade-up 0.55s ease both;
+}
+
+.hub-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hub-privacy {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.hub-privacy:hover {
+  color: var(--accent);
+}
+
+.hub-hero {
+  max-width: 720px;
+  width: 100%;
+  margin: 1rem auto 0;
+  text-align: left;
+  animation: fade-up 0.7s ease 0.05s both;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.hub-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 12vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.85rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 34rem;
+  margin-bottom: 1.4rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#play-minigolf,
+.cta-row > button[data-game],
+.tile-play,
+#start-btn,
+#overlay-btn,
+#boule-start,
+#boule-overlay-btn,
+#tt-start,
+#tt-overlay-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: #062019;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 0.9rem 1.35rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(62, 207, 191, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cta-secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+#play-minigolf:hover,
+.cta-row > button[data-game]:hover,
+.tile-play:hover,
+#start-btn:hover,
+#overlay-btn:hover,
+#boule-start:hover,
+#boule-overlay-btn:hover,
+#tt-start:hover,
+#tt-overlay-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05);
+}
+
+.game-rail {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  align-content: start;
+  animation: fade-up 0.75s ease 0.12s both;
+}
+
+.game-tile {
+  display: grid;
+  grid-template-rows: 140px auto;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.game-tile.is-soon {
+  opacity: 0.72;
+}
+
+.game-visual {
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sharp course silhouette — not blurry blobs */
+.minigolf-visual {
+  background: linear-gradient(160deg, #1a6b4a 0%, #0d3d2c 55%, #145a40 100%);
+}
+
+.minigolf-visual::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 18%;
+  top: 38%;
+  height: 34%;
+  border: 3px solid #8b5a2b;
+  border-radius: 6px;
+  background: #3cb371;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.minigolf-visual::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f7fbff;
+  border: 2px solid #1a1a1a;
+  left: 28%;
+  top: 48%;
+  animation: ball-bob 2.4s ease-in-out infinite;
+}
+
+.boule-visual {
+  background: linear-gradient(155deg, #2a6b48 0%, #1a4530 50%, #348556 100%);
+}
+
+.boule-visual::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 22%;
+  bottom: 18%;
+  border: 3px solid #8b5a2b;
+  border-radius: 4px;
+  background: #4caf70;
+}
+
+.boule-visual::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e8eef2, #9aa3ad);
+  border: 2px solid #5a6570;
+  left: 42%;
+  bottom: 28%;
+  box-shadow:
+    22px -36px 0 -6px #f0e6c8,
+    22px -36px 0 -4px #c4b896;
+  animation: ball-bob 2.6s ease-in-out infinite;
+}
+
+.tischtennis-visual {
+  background: linear-gradient(160deg, #1a2a32 0%, #24343c 45%, #1f3d36 100%);
+}
+
+.tischtennis-visual::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 34%;
+  height: 42%;
+  border-radius: 3px;
+  background: #1f6b4f;
+  border: 2px solid #f2f5f3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.tischtennis-visual::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff8a3d;
+  border: 2px solid #b84a12;
+  left: 48%;
+  top: 46%;
+  box-shadow:
+    28px 18px 0 -1px #d64545,
+    -30px -14px 0 -1px #3d7ea6;
+  animation: ball-bob 2.2s ease-in-out infinite;
+}
+
+.soon-visual {
+  background:
+    linear-gradient(135deg, rgba(62, 207, 191, 0.12), rgba(240, 179, 90, 0.1)),
+    repeating-linear-gradient(
+      -20deg,
+      transparent,
+      transparent 12px,
+      rgba(255, 255, 255, 0.03) 12px,
+      rgba(255, 255, 255, 0.03) 24px
+    );
+}
+
+.game-copy {
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+
+.game-copy h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.game-copy p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 0.9rem;
+}
+
+.soon-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warm);
+  border: 1px solid rgba(240, 179, 90, 0.35);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+}
+
+/* ── Minigolf screen ─────────────────────────────── */
+
+.game-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #0b3d2e;
+  z-index: 20;
+}
+
+#minigolf-canvas,
+#boule-canvas,
+#tischtennis-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+#minigolf-canvas.aiming,
+#boule-canvas.aiming,
+#tischtennis-canvas.aiming {
+  cursor: crosshair;
+}
+
+#mg-hud,
+.game-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 1rem 1.15rem;
+  z-index: 3;
+}
+
+.back-btn {
+  pointer-events: auto;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.brand-inline {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.stats {
+  position: absolute;
+  top: 1rem;
+  right: 1.15rem;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.stat {
+  min-width: 4.2rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  border: 1px solid var(--line);
+}
+
+.stat .label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stat span:last-child {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#hint,
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(8, 28, 33, 0.6);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+  animation: hint-pulse 3.5s ease-in-out infinite;
+}
+
+#aim-power,
+.aim-power {
+  position: absolute;
+  left: 50%;
+  bottom: 4.2rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#aim-power[hidden],
+.aim-power[hidden] {
+  display: none !important;
+}
+
+.power-track {
+  width: min(220px, 40vw);
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+#power-fill,
+#boule-power-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--warm), var(--accent));
+}
+
+#power-label {
+  font-weight: 700;
+  min-width: 3ch;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(62, 207, 191, 0.18), transparent 40%),
+    rgba(6, 20, 24, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+
+.overlay[hidden] {
+  display: none !important;
+}
+
+.panel {
+  width: min(420px, calc(100% - 2rem));
+  padding: 2rem 1.75rem;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(16, 42, 48, 0.96), rgba(8, 28, 33, 0.98));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: panel-pop 0.45s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+.title-panel h1,
+.panel h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  line-height: 1;
+  margin: 0.2rem 0 0.75rem;
+}
+
+.panel p {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ball-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-hero {
+    text-align: center;
+  }
+
+  .cta-row {
+    justify-content: center;
+  }
+
+  .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .brand-inline {
+    top: 3.6rem;
+  }
+
+  .stats {
+    top: auto;
+    bottom: 3.4rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    justify-content: space-between;
+  }
+
+  #hint,
+  .hint {
+    font-size: 0.7rem;
+  }
+}
