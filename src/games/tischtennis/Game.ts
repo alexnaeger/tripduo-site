@@ -18,13 +18,19 @@ const TABLE_L = 5.5;
 const TABLE_W = 3.0;
 const TABLE_Y = 0.78;
 const TABLE_T = 0.08;
-const BALL_R = 0.045;
+const BALL_R = 0.07;
 const WIN_SCORE = 5;
 
 function makeBall(scene: THREE.Scene, world: CANNON.World): SyncActor {
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(BALL_R, 24, 18),
-    new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.35, metalness: 0.05 }),
+    new THREE.MeshStandardMaterial({
+      color: 0xff9a3d,
+      emissive: 0x662200,
+      emissiveIntensity: 0.25,
+      roughness: 0.35,
+      metalness: 0.05,
+    }),
   );
   mesh.castShadow = true;
   const body = new CANNON.Body({
