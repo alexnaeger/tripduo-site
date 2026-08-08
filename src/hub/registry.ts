@@ -1,7 +1,4 @@
-import type { TripDuoGame, TripDuoGameFactory } from '../engine/TripDuoGame';
-import { Game as MinigolfGame } from '../games/minigolf/Game';
-import { Game as BouleGame } from '../games/boule/Game';
-import { Game as TischtennisGame } from '../games/tischtennis/Game';
+import type { TripDuoGame, TripDuoGameLoader } from '../engine/TripDuoGame';
 
 export interface GameDefinition {
   id: string;
@@ -10,7 +7,9 @@ export interface GameDefinition {
   screenId: string;
   canvasId: string;
   bodyClass: string;
-  factory: TripDuoGameFactory;
+  /** Dynamic import so Three.js/cannon-es and this game's code are only
+   * downloaded once the player actually opens it. */
+  load: TripDuoGameLoader;
 }
 
 export const GAMES: GameDefinition[] = [
@@ -21,7 +20,7 @@ export const GAMES: GameDefinition[] = [
     screenId: 'minigolf-screen',
     canvasId: 'minigolf-canvas',
     bodyClass: 'playing-game',
-    factory: (canvas) => new MinigolfGame(canvas),
+    load: () => import('../games/minigolf/Game').then((m) => (canvas) => new m.Game(canvas)),
   },
   {
     id: 'boule',
@@ -30,7 +29,7 @@ export const GAMES: GameDefinition[] = [
     screenId: 'boule-screen',
     canvasId: 'boule-canvas',
     bodyClass: 'playing-game',
-    factory: (canvas) => new BouleGame(canvas),
+    load: () => import('../games/boule/Game').then((m) => (canvas) => new m.Game(canvas)),
   },
   {
     id: 'tischtennis',
@@ -39,7 +38,7 @@ export const GAMES: GameDefinition[] = [
     screenId: 'tischtennis-screen',
     canvasId: 'tischtennis-canvas',
     bodyClass: 'playing-game',
-    factory: (canvas) => new TischtennisGame(canvas),
+    load: () => import('../games/tischtennis/Game').then((m) => (canvas) => new m.Game(canvas)),
   },
 ];
 
