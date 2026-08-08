@@ -1,0 +1,27 @@
+name: Deploy Support/Privacy Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to surge.sh
+        # GitHub Pages cannot be enabled by any bot/Actions token — GitHub
+        # deliberately blocks that for security. This project is instead
+        # hosted on surge.sh, which is fully scriptable in CI. Add the
+        # SURGE_TOKEN repo secret (Settings > Secrets and variables >
+        # Actions) to enable automatic redeploys on every push to main.
+        # Without that secret this step is skipped and the site keeps
+        # serving the last manual deployment.
+        if: ${{ secrets.SURGE_TOKEN != '' }}
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          npx --yes surge . tripduo-support.surge.sh
