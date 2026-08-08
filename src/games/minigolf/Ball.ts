@@ -42,9 +42,12 @@ export class Ball extends SyncActor {
     super.reset();
   }
 
-  override sync(): void {
+  override sync(dt: number = 0): void {
     if (this.sinking) {
-      this.sinkT += 0.016;
+      // Fall back to an assumed 60fps step only if no real dt was passed in
+      // (e.g. a call site that doesn't have one), so the sink animation
+      // still runs at the same real-world speed regardless of frame rate.
+      this.sinkT += dt || 0.016;
       const t = Math.min(1, this.sinkT / 0.55);
       this.mesh.position.set(
         this.body.position.x,

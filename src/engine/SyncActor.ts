@@ -47,7 +47,12 @@ export class SyncActor {
     this.sync();
   }
 
-  sync(): void {
+  /** Copies the physics body's transform onto the mesh. `dt` is unused here
+   * but threaded through so subclasses (e.g. Ball's sink animation) can
+   * drive their own time-based effects off the real frame delta instead of
+   * an assumed fixed step. */
+  sync(dt: number = 0): void {
+    void dt;
     this.mesh.position.copy(this.body.position as unknown as THREE.Vector3);
     this.mesh.quaternion.copy(this.body.quaternion as unknown as THREE.Quaternion);
   }

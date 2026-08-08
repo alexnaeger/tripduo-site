@@ -1,5 +1,6 @@
-export type { TripDuoGame, TripDuoGameFactory } from './TripDuoGame';
+export type { TripDuoGame, TripDuoGameFactory, TripDuoGameLoader } from './TripDuoGame';
 export { GameRuntime } from './GameRuntime';
+export { disposeSceneResources } from './dispose';
 export type { GameRuntimeOptions } from './GameRuntime';
 export { PhysicsWorld, registerContactMaterials } from './PhysicsWorld';
 export type { PhysicsWorldOptions, ContactPair } from './PhysicsWorld';

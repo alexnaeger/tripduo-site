@@ -166,7 +166,7 @@ export class Game implements TripDuoGame {
         o.update(dt, actors);
       }
       this.course.hole.update(this.ball);
-      this.ball.sync();
+      this.ball.sync(dt);
 
       this.fallCheck += dt;
       if (this.fallCheck > 0.2) {

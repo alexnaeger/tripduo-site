@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { disposeSceneResources } from './dispose';
 
 export interface GameRuntimeOptions {
   fov?: number;
@@ -149,6 +150,12 @@ export class GameRuntime {
     window.removeEventListener('resize', this.onResize);
     this.canvas.removeEventListener('wheel', this.preventScroll);
     this.canvas.removeEventListener('touchmove', this.preventScroll);
+    // Free every geometry/material this game's scene graph created (see
+    // disposeSceneResources docs) before tearing down the renderer itself —
+    // without this, GPU memory for a whole hole/table/room leaks on every
+    // game session.
+    disposeSceneResources(this.scene);
+
     // `forceContextLoss()` puts the canvas's WebGL context into a "lost"
     // state that only becomes usable again once the browser fires
     // `webglcontextrestored` — which is not guaranteed to happen before the
