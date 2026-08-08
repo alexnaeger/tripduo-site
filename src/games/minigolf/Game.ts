@@ -3,6 +3,7 @@ import {
   GameRuntime,
   PhysicsWorld,
   OrbitFollowCamera,
+  disposeSceneResources,
   type TripDuoGame,
 } from '../../engine';
 import { Ball } from './Ball';
@@ -146,6 +147,10 @@ export class Game implements TripDuoGame {
     this.disposed = true;
     this.running = false;
     window.removeEventListener('keydown', this.onKey);
+    // Must run before anything below removes objects from the scene graph —
+    // disposeSceneResources() can only find and free geometries/materials
+    // that are still attached when it traverses.
+    disposeSceneResources(this.runtime.scene);
     this.shot.dispose();
     this.cam.dispose();
     this.ui.dispose();
@@ -166,7 +171,7 @@ export class Game implements TripDuoGame {
         o.update(dt, actors);
       }
       this.course.hole.update(this.ball);
-      this.ball.sync();
+      this.ball.sync(dt);
 
       this.fallCheck += dt;
       if (this.fallCheck > 0.2) {

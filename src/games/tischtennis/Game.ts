@@ -6,6 +6,7 @@ import {
   LevelKit,
   SyncActor,
   registerContactMaterials,
+  disposeSceneResources,
   type TripDuoGame,
 } from '../../engine';
 
@@ -337,6 +338,10 @@ export class Game implements TripDuoGame {
     this.runtime.canvas.removeEventListener('pointermove', this.onPointerMove);
     this.runtime.canvas.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('keydown', this.onKey);
+    // Must run before anything below removes objects from the scene graph —
+    // disposeSceneResources() can only find and free geometries/materials
+    // that are still attached when it traverses.
+    disposeSceneResources(this.runtime.scene);
     this.physics.removeBody(this.player.body);
     this.physics.removeBody(this.ai.body);
     this.runtime.scene.remove(this.player.mesh);

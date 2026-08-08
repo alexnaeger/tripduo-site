@@ -3,7 +3,16 @@ import * as CANNON from 'cannon-es';
 import { Ball } from './Ball';
 
 const CUP_RADIUS = 0.28;
-const MAX_ENTER_SPEED = 2.4;
+// Must stay comfortably above the *minimum possible* shot speed, or short
+// putts can never sink: ShotController's weakest registered shot is power
+// ~0.05 (DragAimController only fires onShot above that), giving an impulse
+// of 0.05 * maxPower(2.8) = 0.14, and Ball's mass is 0.045, so
+// impulse/mass ≈ 3.1 m/s the instant the ball launches — already above the
+// old threshold of 2.4, before any rolling friction/damping had a chance to
+// slow it down. That made a soft, close-range tap-in effectively
+// impossible (the ball was always "too fast" right out of the shot), which
+// is likely why players/testers struggled to ever finish the hole.
+const MAX_ENTER_SPEED = 4.5;
 
 export class Hole {
   readonly mesh: THREE.Group;

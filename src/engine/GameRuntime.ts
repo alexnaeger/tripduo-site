@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { disposeSceneResources } from './dispose';
 
 export interface GameRuntimeOptions {
   fov?: number;
@@ -149,9 +150,23 @@ export class GameRuntime {
     window.removeEventListener('resize', this.onResize);
     this.canvas.removeEventListener('wheel', this.preventScroll);
     this.canvas.removeEventListener('touchmove', this.preventScroll);
+    // Free every geometry/material this game's scene graph created (see
+    // disposeSceneResources docs) before tearing down the renderer itself —
+    // without this, GPU memory for a whole hole/table/room leaks on every
+    // game session.
+    disposeSceneResources(this.scene);
+
+    // `forceContextLoss()` puts the canvas's WebGL context into a "lost"
+    // state that only becomes usable again once the browser fires
+    // `webglcontextrestored` — which is not guaranteed to happen before the
+    // next game's `new THREE.WebGLRenderer({ canvas })` on the *same*
+    // canvas (each game hub tile reuses one fixed canvas across sessions).
+    // That race causes `getContext()` to hand back a still-lost context,
+    // and three.js then throws reading `.precision` off a null WebGL
+    // parameter. `renderer.dispose()` already frees all GPU-side resources
+    // (buffers, textures, programs) the renderer owned, so the context
+    // itself can safely stay alive and be reused by the next renderer.
     this.renderer.dispose();
-    // Free the WebGL context so the next game can remount cleanly on this canvas.
-    this.renderer.forceContextLoss();
     this.canvas.classList.remove('aiming');
   }
 }
