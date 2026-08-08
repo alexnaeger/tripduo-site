@@ -8,6 +8,7 @@ import {
   LevelKit,
   SyncActor,
   registerContactMaterials,
+  disposeSceneResources,
   type TripDuoGame,
 } from '../../engine';
 
@@ -197,6 +198,10 @@ export class Game implements TripDuoGame {
     if (this.disposed) return;
     this.disposed = true;
     window.removeEventListener('keydown', this.onKey);
+    // Must run before anything below removes objects from the scene graph —
+    // disposeSceneResources() can only find and free geometries/materials
+    // that are still attached when it traverses.
+    disposeSceneResources(this.runtime.scene);
     this.aim.dispose();
     this.cam.dispose();
     this.boule.dispose();
