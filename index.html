@@ -3,18 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TripDuo</title>
+    <title>TripDuo — Support</title>
     <style>
+      :root {
+        --bg: #0b1f24;
+        --ink: #f3f1ea;
+        --muted: #a8b8b4;
+        --line: rgba(243, 241, 234, 0.14);
+        --a: #3ecfbf;
+      }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
         font-family: "Segoe UI", system-ui, sans-serif;
-        background: #0b1f24;
-        color: #f3f1ea;
+        background: linear-gradient(165deg, #0b1f24 0%, #102a30 50%, #0b1f24 100%);
+        color: var(--ink);
+        line-height: 1.55;
+        padding: 2rem 1.25rem 4rem;
+      }
+      main {
+        max-width: 40rem;
+        margin: 0 auto;
+      }
+      header {
         text-align: center;
-        padding: 2rem;
+        margin-bottom: 2rem;
       }
       img {
         width: 96px;
@@ -22,9 +35,25 @@
         border-radius: 22px;
         margin-bottom: 1rem;
       }
-      h1 { margin: 0 0 0.5rem; letter-spacing: -0.02em; }
-      p { color: #a8b8b4; margin: 0 0 1.5rem; }
-      a {
+      h1 { margin: 0 0 0.35rem; letter-spacing: -0.02em; font-size: 1.85rem; }
+      header p { color: var(--muted); margin: 0; }
+      h2 {
+        font-size: 1.1rem;
+        margin: 2rem 0 0.6rem;
+        color: var(--a);
+      }
+      p, li { color: var(--muted); }
+      strong { color: var(--ink); font-weight: 650; }
+      a { color: var(--a); }
+      ul { padding-left: 1.2rem; }
+      li { margin: 0.35rem 0; }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+      .button {
         color: #0b1f24;
         background: #3ecfbf;
         text-decoration: none;
@@ -33,14 +62,65 @@
         border-radius: 999px;
         display: inline-block;
       }
+      .button.secondary {
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line);
+      }
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
     </style>
   </head>
   <body>
-    <div>
-      <img src="./cover.png" alt="TripDuo" width="96" height="96" />
-      <h1>TripDuo</h1>
-      <p>2-Player Travel Minigames</p>
-      <a href="./privacy.html">Datenschutzerklärung</a>
-    </div>
+    <main>
+      <header>
+        <img src="./cover.png" alt="TripDuo" width="96" height="96" />
+        <h1>TripDuo</h1>
+        <p>2-Player Travel Minigames</p>
+      </header>
+
+      <h2>Support</h2>
+      <p>
+        Hier findest du Hilfe rund um TripDuo — lokale und online
+        2-Spieler-Minispiele für unterwegs.
+      </p>
+
+      <h2>Häufige Fragen</h2>
+      <ul>
+        <li>
+          <strong>Die App stürzt ab oder ein Spiel lädt nicht:</strong>
+          Bitte stelle sicher, dass du die neueste Version aus dem App Store
+          installiert hast, und starte die App neu.
+        </li>
+        <li>
+          <strong>Online 1 vs 1 verbindet nicht:</strong>
+          Prüfe deine Internetverbindung und stelle sicher, dass beide
+          Spieler:innen denselben Lobby-Code verwenden.
+        </li>
+        <li>
+          <strong>Konto löschen oder Daten anfragen:</strong>
+          Kontaktiere uns über einen der Wege unten — wir helfen dir gerne
+          weiter.
+        </li>
+      </ul>
+
+      <h2 id="kontakt">Kontakt</h2>
+      <p>
+        Für Support-Anfragen, Fehlerberichte oder Feedback erreichst du uns
+        über GitHub. Wir antworten in der Regel innerhalb weniger Werktage.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/alexnaeger/tripduo-site/issues/new" target="_blank" rel="noopener">Support-Anfrage stellen</a>
+        <a class="button secondary" href="./privacy.html">Datenschutzerklärung</a>
+      </div>
+
+      <footer>
+        <strong>TripDuo</strong> · Verantwortlicher: Alexander Sebastian Någer
+      </footer>
+    </main>
   </body>
 </html>
