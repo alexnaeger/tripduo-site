@@ -8,6 +8,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,8 +22,10 @@ jobs:
         # Actions) to enable automatic redeploys on every push to main.
         # Without that secret this step is skipped and the site keeps
         # serving the last manual deployment.
-        if: ${{ secrets.SURGE_TOKEN != '' }}
-        env:
-          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        #
+        # Note: the `secrets` context cannot be referenced directly in an
+        # `if:` condition, so the secret is mapped to a job-level env var
+        # first and that env var is checked instead.
+        if: ${{ env.SURGE_TOKEN != '' }}
         run: |
           npx --yes surge . tripduo-support.surge.sh
